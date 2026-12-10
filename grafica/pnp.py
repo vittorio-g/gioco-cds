@@ -6,8 +6,8 @@ sul lato lungo, e da tagliare al laser.
     py -3 grafica/pnp.py B        # una sola
 
 Per il playtest a confronto di novembre 2026 ci sono due versioni: A con le carte evento, B senza.
-Scrive grafica/stampa/collocamento_pnp_A_con_eventi.pdf (38 pagine, 19 fogli) e
-collocamento_pnp_B_senza_eventi.pdf (36 pagine, 18 fogli), e i file di taglio in grafica/stampa/taglio/.
+Scrive grafica/stampa/collocamento_pnp_A_con_eventi.pdf (40 pagine, 20 fogli) e
+collocamento_pnp_B_senza_eventi.pdf (38 pagine, 19 fogli), e i file di taglio in grafica/stampa/taglio/.
 Le immagini che servono le prepara in grafica/stampa/pnp_img/.
 
 - Fogli 1-7: le 60 Persone, col potere scritto sulla carta (grafica/dati/poteri.json,
@@ -17,7 +17,7 @@ Le immagini che servono le prepara in grafica/stampa/pnp_img/.
   riassunto (da un lato il turno, dall'altro punti e poteri) e le carte evento 10-12; restano vuoti
   gli ultimi due posti, in basso al centro e a destra.
 - Versione B, foglio 15: le 4 carte riassunto della B, negli stessi posti; il resto del foglio è bianco.
-- Poi due fogli: il regolamento della versione in libretto formato carta (pitch/regolamento_carta_A.pdf o
+- Poi tre fogli (36 pagine dal 10/12/2026): il regolamento della versione in libretto formato carta (pitch/regolamento_carta_A.pdf o
   _B.pdf, pagine 63 x 88 mm), per metterlo nella scatola (dal 10/11/2026; prima un foglio A4 da piegare a
   fisarmonica, prima ancora un libretto A5). Su ogni facciata quattro coppie di pagine affiancate, ruotate,
   con 2 mm di abbondanza e i crocini sul fronte: tagliate, piegate a metà e infilate una nell'altra fanno il
@@ -48,7 +48,7 @@ in orizzontale; sul fronte le pagine ruotano in senso orario, sul retro in senso
 specchiata: col fronte e retro sul lato lungo dietro ogni pagina c'è quella che la segue nel libretto.
 Per il laser è il lavoro 12 (LASER, 11/11/2026, laser-designs commit 573bdc4): i marker 36-38 da 5 mm negli
 stessi posti dei fogli di carte, solo sul fronte, e il taglio dei 4 posti 88 x 126 ad angoli vivi, sempre
-tutti e 4 (sul secondo foglio A4 i due in basso sono bianchi); niente MARK, la piega si fa a mano. Carta da
+tutti e 4 (dove il libretto non riempie il foglio A4 i posti restano bianchi); niente MARK, la piega si fa a mano. Carta da
 80 g. I crocini restano, per il taglio a mano.
 
 Servono le illustrazioni in grafica/illustrazioni/, le carte dei designer in grafica/carte_v2/
@@ -379,7 +379,7 @@ def svg_taglio(lavoro, rettangoli, cosa, raggio=R_ANGOLI):
 (TAGLIO / "collocamento_riassunti_eventi_taglio.svg").write_text(
     svg_taglio(LAVORO_7, [(*posto(k), W, H) for k in range(7)],
                "foglio da 7 carte, 4 riassunto ed eventi 10-12; vuoti gli ultimi due posti"), encoding="utf-8")
-# il libretto: i 4 fogli da 88 x 126, angoli vivi, sempre tutti e 4 (sul secondo foglio A4 i due in basso sono bianchi)
+# il libretto: i 4 fogli da 88 x 126, angoli vivi, sempre tutti e 4 (i posti che il libretto non usa restano bianchi)
 (TAGLIO / "collocamento_libretto_taglio.svg").write_text(
     svg_taglio(LAVORO_LIBRETTO or "da assegnare", [posto_libretto(k) for k in range(4)],
                "fogli del libretto del regolamento, 88 x 126, da piegare a metà in orizzontale", raggio=0),

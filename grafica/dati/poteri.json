@@ -27,7 +27,7 @@
   },
   "6": {
     "nome": "Contrordine",
-    "breve": "fino al tuo turno, fai cambiare azione a qualcuno.",
-    "effetto": "Fino al tuo prossimo turno, una volta: quando qualcuno annuncia la sua azione, puoi ordinargli di cambiarla. Può rifare la stessa azione, ma non con quella carta."
+    "breve": "fino al tuo turno, annulla una volta l'azione che un altro annuncia.",
+    "effetto": "Fino al tuo prossimo turno, una volta sola: quando un altro partecipante annuncia la sua azione, puoi annullarla prima che la faccia. Deve sceglierne un'altra. Può anche rifare lo stesso tipo di azione, ma non con la carta che aveva annunciato."
   }
 }

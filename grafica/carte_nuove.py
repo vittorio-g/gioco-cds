@@ -626,28 +626,30 @@ def riassunto_B(lato, versione="A"):
     stretto = font(BAHN, 9.5, "Bold Condensed")
     riga = PT(8.5) * 1.16
     if lato == "fronte":
-        y = X(23.5)
+        y = X(22)  # un po' più su del retro: con eventi e jolly in tre righe il fronte A è il più pieno
         if versione == "A":
             d.text((X(5.5), y), "A ogni giro si scopre un evento.", font=corpo, fill=PETROLIO, anchor="ls")
             y += riga * 1.2
         d.text((X(5.5), y), "Una sola azione per turno: dilla, poi falla.", font=grassetto, fill=PETROLIO, anchor="ls")
         y += riga * 1.55
-        azioni = [("APRI", " una formazione: un Ambito davanti a te."),
-                  ("MIGLIORA", " una formazione: un Ambito sotto una tua pila."),
-                  ("INSERISCI", " una Persona su una pila che copre le sue 3 ambizioni. Il mercato si ripristina. "
+        azioni = [("APRI", " una pila: un Ambito davanti a te."),
+                  ("MIGLIORA", " una pila: un Ambito sotto una tua pila aperta."),
+                  ("INSERISCI", " una Persona su una tua pila libera che copre le sue 3 ambizioni. Il mercato si ripristina. "
                                 "Attivi il suo potere."),
-                  ("COMPLETA", " un set: un Ambito come Lavoro su una pila con una Persona; la pila copre le 3 icone "
-                               "del Lavoro. Il set intero si gira in orizzontale."),
+                  ("COLLOCA", " una Persona: un Ambito come Lavoro sopra di lei; le Formazioni coprono le 3 icone "
+                              "del Lavoro. Il set si chiude e si gira in orizzontale."),
                   ("PESCA", " 2 Ambiti.")]
         lato_q = L(4.4)
         for i, (verbo, resto) in enumerate(azioni, 1):
             # il numero in un quadratino petrolio, come nel regolamento
             d.rectangle([X(5.5), y - L(3.4), X(5.5) + lato_q, y - L(3.4) + lato_q], fill=PETROLIO)
             d.text((X(5.5) + lato_q / 2, y - L(3.4) + lato_q / 2), str(i), font=stretto, fill=BIANCO, anchor="mm")
-            y = testo_ricco(d, X(11.4), y, L(46.4), [(verbo, stretto, MAGENTA), (resto, corpo, None)], riga)
+            # 47,2 mm: «potere.» resta sulla terza riga di INSERISCI; il testo finisce a 4,4 mm dal taglio
+            y = testo_ricco(d, X(11.4), y, L(47.2), [(verbo, stretto, MAGENTA), (resto, corpo, None)], riga)
             y += riga * 1.38
-        testo_ricco(d, X(5.5), y, L(52), [("Ambito coperto:", grassetto, None),
-                                           (" solo come Formazione, vale un ambito a tua scelta.", corpo, None)], riga)
+        testo_ricco(d, X(5.5), y, L(52), [("Ambito a faccia in giù:", grassetto, None),
+                                           (" solo come Formazione, è un jolly: vale qualsiasi ambito, in qualsiasi "
+                                            "momento.", corpo, None)], riga)
     else:
         y = X(23.5)
         y = testo_ricco(d, X(5.5), y, L(52), [("Ambizioni che combaciano col Lavoro", grassetto, None)], riga)
