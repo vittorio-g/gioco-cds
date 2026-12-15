@@ -156,7 +156,6 @@ table.punti tr > :last-child { border-radius: 0 1mm 1mm 0; }
 .tavolo .did { font-size: 6.4pt; line-height: 1.12; text-align: center; font-weight: 600; font-stretch: 87.5%; }
 .tavolo .zona { border: .3mm dashed rgba(23, 71, 77, .55); border-radius: 1mm; }
 .tavolo .filo { left: 1.6mm; right: 1.6mm; height: 0; border-top: .3mm solid rgba(23, 71, 77, .35); }
-.voce { margin: 0 0 1.3mm; padding-left: 2mm; border-left: .7mm solid var(--rosa); break-inside: avoid; }
 .catena { margin: 1mm 0 1.3mm; break-inside: avoid; }
 .anello { display: flex; align-items: center; gap: 1mm; margin-top: 1mm; }
 .anello .pz { background: var(--petrolio); color: var(--bianco); border-radius: .8mm; padding: .5mm 1.4mm; font-weight: 700; font-stretch: 75%; font-size: 7.4pt; text-transform: uppercase; }
@@ -194,13 +193,16 @@ p:has(.ico) + .piccolo { break-before: avoid; }
      Revisione del 10/12/2026 dopo il playtest (Vittorio): la lista delle icone va in fondo; immagine del tavolo pronto;
      molto più spazio alla catena Persona-Formazione-Lavoro; "a faccia in giù" al posto di "coperto"; il jolly vale
      qualsiasi ambito in qualsiasi momento; aperto e chiuso definiti; l'azione 4 si chiama Collocare; Contrordine
-     spiegato con un esempio. -->
+     spiegato con un esempio.
+     Il 15/12/2026 (Vittorio): niente lista delle parole del gioco, ogni parola è definita in grassetto dove compare
+     la prima volta (pila e Formazione qui, mercato nella preparazione, le altre nelle azioni del turno); gli eventi
+     entrano dalla seconda partita, la prima si gioca senza. -->
 <div class="sezione">
   <div class="occhiello">Il gioco</div>
   <h2>In breve</h2>
   <p class="attacco">Ogni partecipante gestisce un piccolo ufficio di collocamento.</p>
-  <p>Costruisci davanti a te dei percorsi di <b>Formazione</b> con le carte Ambito. Quando un percorso offre ciò che una <b>Persona</b> desidera, la accogli. In un turno successivo le trovi un <b>Lavoro</b> che quel percorso rende possibile.</p>
-  <p>Formazione, Persona e Lavoro formano un <b>set</b>: più il Lavoro somiglia alle ambizioni della Persona, più punti vale.</p>
+  <p>Davanti a te metti le carte una sull'altra, in <b>pile</b>. In una pila le carte Ambito sono <b>Formazioni</b>: insieme fanno un percorso di formazione. Quando una pila offre ciò che una <b>Persona</b> desidera, la accogli. In un turno successivo le trovi un <b>Lavoro</b> che quel percorso rende possibile.</p>
+  <p>Formazioni, Persona e Lavoro formano un <b>set</b>: più il Lavoro somiglia alle ambizioni della Persona, più punti vale.</p>
   <p>Vince chi ha più punti quando la partita finisce.</p>
 </div>
 <div class="sezione">
@@ -238,7 +240,7 @@ p:has(.ico) + .piccolo { break-before: avoid; }
   <div class="passo"><div class="n">1</div><div><span class="v">Mescolate</span> separatamente il mazzo delle Persone e quello degli Ambiti. Metteteli al centro del tavolo, a faccia in giù.</div></div>
   <div class="passo"><div class="n">2</div><div><span class="v">Aprite il mercato.</span> Girate a faccia in su, una accanto all'altra al centro del tavolo, tante Persone quanti sono i partecipanti. È il <b>mercato</b>: le Persone si prendono da qui. Quando qualcuno ne prende una, se ne gira subito un'altra dal mazzo.</div></div>
   <div class="passo"><div class="n">3</div><div><span class="v">Pescate</span> 3 carte Ambito a testa e tenetele in mano, senza mostrarle: è la vostra mano.</div></div>
-<!--A-->  <div class="passo"><div class="n">4</div><div><span class="v">Mescolate gli eventi</span> e metteteli a faccia in giù accanto agli altri mazzi.</div></div>
+<!--A-->  <div class="passo"><div class="n">4</div><div><span class="v">Mescolate gli eventi</span> e metteteli a faccia in giù accanto agli altri mazzi, ma <b>solo dalla seconda partita</b>: la prima si gioca senza.</div></div>
   <div class="passo"><div class="n">5</div><div><span class="v">Prendete una carta riassunto</span> a testa.</div></div>
 <!--/A--><!--B-->  <div class="passo"><div class="n">4</div><div><span class="v">Prendete una carta riassunto</span> a testa.</div></div>
 <!--/B-->  <p>Inizia <b>chi ha fatto per ultimo un colloquio di lavoro</b>, poi si procede in senso orario. Non c'è limite di carte in mano.</p>
@@ -276,28 +278,16 @@ p:has(.ico) + .piccolo { break-before: avoid; }
   </div>
 </div>
 
-<!-- ============================================================ LE PAROLE DEL GIOCO -->
-<div class="sezione nuova">
-  <div class="occhiello">Prima delle regole</div>
-  <h2>Le parole del gioco</h2>
-  <div class="voce"><b>Pila.</b> Le carte che metti una sull'altra davanti a te per formare un set. Puoi avere quante pile vuoi.</div>
-  <div class="voce"><b>Formazione.</b> Un Ambito giocato in una pila. Le competenze di tutte le Formazioni di una pila si sommano.</div>
-  <div class="voce"><b>Pila libera.</b> Una pila senza Persona: può ancora accoglierne una.</div>
-  <div class="voce"><b>Pila aperta.</b> Una pila senza Lavoro, con o senza Persona. Può ancora ricevere Formazioni, e gli altri possono rubare da lei con i poteri.</div>
-  <div class="voce"><b>Set chiuso.</b> Una pila con il suo Lavoro. Si gira in orizzontale, non riceve più carte e nessuno la può toccare. Solo i set chiusi danno punti.</div>
-  <div class="voce"><b>Persona in attesa.</b> Una Persona in una pila aperta: ha la formazione, aspetta il lavoro. Non vale ancora punti e si può perdere.</div>
-  <div class="voce"><b>Persona al lavoro.</b> Una Persona in un set chiuso.</div>
-</div>
-
-<!-- ============================================================ IL TURNO -->
+<!-- ============================================================ IL TURNO
+     Le parole del gioco si definiscono qui, nelle azioni, dove compaiono la prima volta. -->
 <div class="sezione nuova">
   <div class="occhiello">Una sola azione</div>
   <h2>Il turno</h2>
-  <p><!--A-->A ogni giro si scopre un <b>evento</b> (vedi Gli eventi). <!--/A-->Nel tuo turno fai <b>una sola</b> di queste cinque azioni: prima la <b>annunci</b> ad alta voce, poi la fai. I poteri delle Persone possono concederne altre.</p>
-  <div class="passo"><div class="n">1</div><div><span class="v">Aprire una pila.</span> Gioca dalla mano una carta Ambito davanti a te, a faccia in su: è la prima Formazione di una nuova pila.</div></div>
-  <div class="passo"><div class="n">2</div><div><span class="v">Migliorare una pila.</span> Gioca dalla mano una carta Ambito sotto una tua pila aperta: è una Formazione in più, e le sue tre competenze si sommano a quelle della pila. Puoi farlo anche se la pila ha già una Persona.</div></div>
-  <div class="passo"><div class="n">3</div><div><span class="v">Inserire una persona.</span> Prendi una Persona dal mercato e mettila sopra una tua pila libera. La pila deve offrire <b>tutte e tre le sue ambizioni</b> (controllo 1). Il mercato si ripristina subito. Poi <b>attivi il potere</b> della Persona.</div></div>
-  <div class="passo"><div class="n">4</div><div><span class="v">Collocare una persona.</span> Gioca dalla mano una carta Ambito, come Lavoro, sopra una tua Persona in attesa. Le Formazioni della pila devono offrire <b>tutte e tre le icone del Lavoro</b> (controllo 2). Il set si <b>chiude</b>: giralo in orizzontale.</div></div>
+  <p><!--A-->Dalla seconda partita, a ogni giro si scopre un <b>evento</b> (vedi Gli eventi). <!--/A-->Nel tuo turno fai <b>una sola</b> di queste cinque azioni: prima la <b>annunci</b> ad alta voce, poi la fai. I poteri delle Persone possono concederne altre.</p>
+  <div class="passo"><div class="n">1</div><div><span class="v">Aprire una pila.</span> Gioca dalla mano una carta Ambito davanti a te, a faccia in su: è la prima Formazione di una nuova pila. Puoi avere quante pile vuoi.</div></div>
+  <div class="passo"><div class="n">2</div><div><span class="v">Migliorare una pila.</span> Gioca dalla mano una carta Ambito sotto una tua pila aperta: è una Formazione in più, e le sue tre competenze si sommano a quelle della pila. <b>Pila aperta</b> è ogni pila senza Lavoro, con o senza Persona: riceve ancora Formazioni, e gli altri possono rubarle carte con i poteri.</div></div>
+  <div class="passo"><div class="n">3</div><div><span class="v">Inserire una persona.</span> Prendi una Persona dal mercato e mettila sopra una tua <b>pila libera</b>, cioè senza Persona. La pila deve offrire <b>tutte e tre le sue ambizioni</b> (controllo 1). Il mercato si ripristina subito. Poi <b>attivi il potere</b> della Persona. Ora la Persona è <b>in attesa</b>: ha la formazione e aspetta un lavoro. Non vale ancora punti e si può perdere.</div></div>
+  <div class="passo"><div class="n">4</div><div><span class="v">Collocare una persona.</span> Gioca dalla mano una carta Ambito, come Lavoro, sopra una tua Persona in attesa. Le Formazioni della pila devono offrire <b>tutte e tre le icone del Lavoro</b> (controllo 2). Il set si chiude: giralo in orizzontale. Un <b>set chiuso</b> non riceve più carte, nessuno lo può toccare, e solo i set chiusi danno punti. Ora la Persona è <b>al lavoro</b>.</div></div>
   <div class="passo"><div class="n">5</div><div><span class="v">Pescare.</span> Pesca 2 carte Ambito. Il mercato non cambia. Chi pesca l'ultimo Ambito fa scattare la fine della partita: gli Ambiti non si rimescolano.</div></div>
   <p>Se non puoi fare nessuna azione, passi. Quando finisce il mazzo delle Persone, il mercato non si ripristina più.</p>
   <div class="nota dx">
@@ -461,6 +451,7 @@ p:has(.ico) + .piccolo { break-before: avoid; }
 <div class="sezione nuova">
   <div class="occhiello">Uno a giro</div>
   <h2>Gli eventi</h2>
+  <p>Gli eventi si aggiungono <b>dalla seconda partita in poi</b>: la prima si gioca senza.</p>
   <p>All'inizio di ogni giro, prima del suo turno, chi ha iniziato la partita scopre il primo evento del mazzo e lo legge ad alta voce. L'evento vale per <b>tutto il giro</b>; al giro dopo se ne scopre un altro. Quando il mazzo finisce, si rimescolano.</p>
   <p>Chi vince Bonus assunzioni o Salario minimo tiene la carta: vale 2 punti a fine partita.</p>
   <div class="figura" style="height: 34mm">

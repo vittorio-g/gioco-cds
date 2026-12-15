@@ -4,8 +4,9 @@
   È il sorgente: py -3 pitch/libretto.py a5 riempie i segnaposto e lo stampa in PDF con Edge.
   Le regole le dà il libretto formato carta (pitch/regolamento_carta.html): questo ne ripete parole e concetti,
   con più spazio per le figure (riallineato il 15/12/2026 alla revisione del 10/12: Ambito a faccia in giù, azione 4
-  Collocare, le parole del gioco, i tre controlli, il tavolo pronto, le sei icone in fondo). Quando cambia una
-  regola si cambiano tutti e due.
+  Collocare, i tre controlli, il tavolo pronto, le sei icone in fondo). Dal 15/12/2026 le parole del gioco non
+  sono più una lista: ognuna è definita in grassetto dove compare la prima volta, come nel libretto formato carta,
+  e gli eventi entrano dalla seconda partita. Quando cambia una regola si cambiano tutti e due.
   Due versioni per il playtest a confronto: i pezzi racchiusi fra i commenti A e /A valgono solo per la A (con
   eventi), quelli fra B e /B solo per la B (senza); il segnaposto "versione" diventa "versione A, con eventi" o
   "versione B, senza eventi" (pitch/libretto.py).
@@ -131,6 +132,11 @@ table.punti td { background: var(--bianco); text-align: center; padding: .8mm 1m
 table.punti td:last-child { font-weight: 700; font-stretch: 75%; font-size: 11.5pt; color: var(--magenta); line-height: 1.2; }
 table.punti tr > :first-child { border-radius: 1.2mm 0 0 1.2mm; }
 table.punti tr > :last-child { border-radius: 0 1.2mm 1.2mm 0; }
+/* la tabella grande, sulla pagina del controllo 3 */
+table.punti.grande { border-spacing: 0 1.3mm; margin: 1.6mm 0 3mm; }
+table.punti.grande th { font-size: 8pt; padding: 2.2mm 1mm; }
+table.punti.grande td { font-size: 10.5pt; padding: 1.7mm 1mm; }
+table.punti.grande td:last-child { font-size: 13.5pt; }
 
 /* poteri */
 .poteri { display: grid; grid-template-columns: 1fr 1fr; gap: 2.8mm; margin: 2.4mm .6mm 3.4mm; }
@@ -144,8 +150,7 @@ table.punti tr > :last-child { border-radius: 0 1.2mm 1.2mm 0; }
 .potere .nome { font-weight: 700; font-stretch: 75%; font-size: 13pt; color: var(--magenta); text-transform: uppercase; line-height: 1; margin-bottom: 1.4mm; }
 .potere p { font-size: 8.6pt; line-height: 1.3; margin: 0; }
 
-/* le parole del gioco, i tre controlli, i casi sì/no (revisione del 10/12/2026, come nel libretto formato carta) */
-.voce { margin: 0 0 2mm; padding-left: 3mm; border-left: 1mm solid var(--rosa); }
+/* i tre controlli, i casi sì/no (revisione del 10/12/2026, come nel libretto formato carta) */
 .catena { width: 100mm; margin: 2.4mm 0 3mm; }
 .anello { display: flex; align-items: center; gap: 1.8mm; margin-top: 2mm; }
 .anello .pz {
@@ -171,23 +176,16 @@ table.punti tr > :last-child { border-radius: 0 1.2mm 1.2mm 0; }
 .tavolo .zona { border: .35mm dashed rgba(23, 71, 77, .55); border-radius: 1.4mm; }
 .tavolo .filo { left: 2.5mm; right: 2.5mm; height: 0; border-top: .35mm solid rgba(23, 71, 77, .35); }
 
-/* una pila che cresce: libera, con la Persona in attesa, chiusa */
-.pila { position: absolute; }
-.pila .carta { width: 19mm; }
-.freccia { position: absolute; height: 0; border-top: .45mm solid var(--magenta); }
-.freccia::after {
-  content: ""; position: absolute; right: -.4mm; top: -1.45mm; border-left: 2.2mm solid var(--magenta);
-  border-top: 1.2mm solid transparent; border-bottom: 1.2mm solid transparent;
-}
-.sotto-pila { position: absolute; text-align: center; font-size: 7.2pt; line-height: 1.25; }
-.sotto-pila b { display: block; font-size: 8.4pt; }
-
 /* il set completo: le carte, che cosa succede turno per turno, la nota */
 .esempio-set { display: flex; gap: 3.4mm; align-items: flex-start; margin: 1mm 0 2mm; }
 .esempio-set .didascalie { flex: 0 0 39mm; font-size: 8.4pt; line-height: 1.3; }
 .esempio-set .didascalie .etichetta { margin-bottom: .2mm; }
 .esempio-set .didascalie p { margin-bottom: 1.6mm; }
 .esempio-set .nota { flex: 1; margin: 0 .8mm 0 0; }
+/* sulla sua pagina: carte grandi e didascalie accanto, la nota sotto */
+.esempio-set.grande { gap: 4mm; margin: 2mm 0 3.4mm; }
+.esempio-set.grande .didascalie { flex: 1; font-size: 9.6pt; padding-top: 1mm; }
+.esempio-set.grande .didascalie p { margin-bottom: 3.4mm; }
 
 /* copertina e retro */
 .copertina { padding: 0; }
@@ -239,8 +237,8 @@ table.punti tr > :last-child { border-radius: 0 1.2mm 1.2mm 0; }
     <div class="occhiello">Il gioco</div>
     <h2>In breve</h2>
     <p class="attacco">Ogni partecipante gestisce un piccolo ufficio di collocamento.</p>
-    <p>Costruisci davanti a te dei percorsi di <b>Formazione</b> con le carte Ambito. Quando un percorso offre ciò che una <b>Persona</b> desidera, la accogli. In un turno successivo le trovi un <b>Lavoro</b> che quel percorso rende possibile.</p>
-    <p>Formazione, Persona e Lavoro formano un <b>set</b>: più il Lavoro somiglia alle ambizioni della Persona, più punti vale.</p>
+    <p>Davanti a te metti le carte una sull'altra, in <b>pile</b>. In una pila le carte Ambito sono <b>Formazioni</b>: insieme fanno un percorso di formazione. Quando una pila offre ciò che una <b>Persona</b> desidera, la accogli. In un turno successivo le trovi un <b>Lavoro</b> che quel percorso rende possibile.</p>
+    <p>Formazioni, Persona e Lavoro formano un <b>set</b>: più il Lavoro somiglia alle ambizioni della Persona, più punti vale.</p>
     <p>Vince chi ha più punti quando la partita finisce.</p>
   </div>
   <div class="sezione">
@@ -317,15 +315,15 @@ table.punti tr > :last-child { border-radius: 0 1.2mm 1.2mm 0; }
     <div class="passo"><div class="n">1</div><div><span class="v">Mescolate</span> separatamente il mazzo delle Persone e quello degli Ambiti. Metteteli al centro del tavolo, a faccia in giù.</div></div>
     <div class="passo"><div class="n">2</div><div><span class="v">Aprite il mercato.</span> Girate a faccia in su, una accanto all'altra al centro del tavolo, tante Persone quanti sono i partecipanti. È il <b>mercato</b>: le Persone si prendono da qui. Quando qualcuno ne prende una, se ne gira subito un'altra dal mazzo.</div></div>
     <div class="passo"><div class="n">3</div><div><span class="v">Pescate</span> 3 carte Ambito a testa e tenetele in mano, senza mostrarle: è la vostra mano.</div></div>
-<!--A-->    <div class="passo"><div class="n">4</div><div><span class="v">Mescolate gli eventi</span> e metteteli a faccia in giù accanto agli altri mazzi.</div></div>
+<!--A-->    <div class="passo"><div class="n">4</div><div><span class="v">Mescolate gli eventi</span> e metteteli a faccia in giù accanto agli altri mazzi, ma <b>solo dalla seconda partita</b>: la prima si gioca senza.</div></div>
     <div class="passo"><div class="n">5</div><div><span class="v">Prendete una carta riassunto</span> a testa.</div></div>
 <!--/A--><!--B-->    <div class="passo"><div class="n">4</div><div><span class="v">Prendete una carta riassunto</span> a testa.</div></div>
 <!--/B-->    <p>Inizia <b>chi ha fatto per ultimo un colloquio di lavoro</b>, poi si procede in senso orario. Non c'è limite di carte in mano.</p>
   </div>
-  <div class="sezione">
+  <div class="sezione" style="margin-top: 5mm">
     <div class="occhiello">Pronti a giocare</div>
     <h2>Il tavolo</h2>
-    <div class="tavolo">
+    <div class="tavolo" style="margin-bottom: 0">
       <div class="lab" style="left: 2.5mm; top: 1.4mm">Centro del tavolo</div>
       <img class="c" src="img/dorsoB_lav.jpg" style="left: 3mm; top: 6.6mm">
       <img class="c" src="img/dorsoB_lav.jpg" style="left: 2.5mm; top: 6.1mm">
@@ -356,57 +354,17 @@ table.punti tr > :last-child { border-radius: 0 1.2mm 1.2mm 0; }
   <div class="piede"><span>Collocamento · {{versione}}</span><span>CDS · prototipo 2026</span></div>
 </div></section>
 
-<!-- ============================================================ 5. LE PAROLE DEL GIOCO -->
+<!-- ============================================================ 5. IL TURNO (le parole del gioco si definiscono qui) -->
 <section class="pagina"><div class="pannello">
   <div class="testata"><span class="sx">Regolamento</span><span>05</span></div>
   <div class="sezione">
-    <div class="occhiello">Prima delle regole</div>
-    <h2>Le parole del gioco</h2>
-    <div class="voce"><b>Pila.</b> Le carte che metti una sull'altra davanti a te per formare un set. Puoi avere quante pile vuoi.</div>
-    <div class="voce"><b>Formazione.</b> Un Ambito giocato in una pila. Le competenze di tutte le Formazioni di una pila si sommano.</div>
-    <div class="voce"><b>Pila libera.</b> Una pila senza Persona: può ancora accoglierne una.</div>
-    <div class="voce"><b>Pila aperta.</b> Una pila senza Lavoro, con o senza Persona. Può ancora ricevere Formazioni, e gli altri possono rubare da lei con i poteri.</div>
-    <div class="voce"><b>Set chiuso.</b> Una pila con il suo Lavoro. Si gira in orizzontale, non riceve più carte e nessuno la può toccare. Solo i set chiusi danno punti.</div>
-    <div class="voce"><b>Persona in attesa.</b> Una Persona in una pila aperta: ha la formazione, aspetta il lavoro. Non vale ancora punti e si può perdere.</div>
-    <div class="voce"><b>Persona al lavoro.</b> Una Persona in un set chiuso.</div>
-    <div class="figura" style="height: 54mm; margin-top: 6mm">
-      <div class="pila" style="left: 4mm; top: 0">
-        <img class="carta" src="img/amb_08.jpg" style="left: 0; top: 0">
-        <img class="carta" src="img/amb_13.jpg" style="left: 0; top: 5mm">
-      </div>
-      <div class="freccia" style="left: 26.5mm; top: 15.5mm; width: 7mm"></div>
-      <div class="pila" style="left: 37mm; top: 0">
-        <img class="carta" src="img/amb_08.jpg" style="left: 0; top: 0">
-        <img class="carta" src="img/amb_13.jpg" style="left: 0; top: 5mm">
-        <img class="carta" src="img/lav_17.jpg" style="left: 0; top: 10mm">
-      </div>
-      <div class="freccia" style="left: 59.5mm; top: 15.5mm; width: 7mm"></div>
-      <!-- il set chiuso, girato in orizzontale: la pila è 19 x 41,5 mm e gira attorno al suo centro -->
-      <div class="pila" style="left: 84.25mm; top: -2.25mm; width: 19mm; height: 41.5mm; transform: rotate(90deg)">
-        <img class="carta" src="img/amb_08.jpg" style="left: 0; top: 0">
-        <img class="carta" src="img/amb_13.jpg" style="left: 0; top: 5mm">
-        <img class="carta" src="img/lav_17.jpg" style="left: 0; top: 10mm">
-        <img class="carta" src="img/amb_17.jpg" style="left: 0; top: 15mm">
-      </div>
-      <div class="sotto-pila" style="left: 0; top: 42mm; width: 27mm"><b>Pila libera</b>e aperta</div>
-      <div class="sotto-pila" style="left: 32mm; top: 42mm; width: 29mm"><b>Persona in attesa</b>la pila è ancora aperta</div>
-      <div class="sotto-pila" style="left: 71mm; top: 42mm; width: 47mm"><b>Set chiuso</b>Persona al lavoro</div>
-    </div>
-  </div>
-  <div class="piede"><span>Collocamento · {{versione}}</span><span>CDS · prototipo 2026</span></div>
-</div></section>
-
-<!-- ============================================================ 6. IL TURNO -->
-<section class="pagina"><div class="pannello">
-  <div class="testata"><span class="sx">Regolamento</span><span>06</span></div>
-  <div class="sezione">
     <div class="occhiello">Una sola azione</div>
     <h2>Il turno</h2>
-    <p><!--A-->A ogni giro si scopre un <b>evento</b> (vedi Gli eventi). <!--/A-->Nel tuo turno fai <b>una sola</b> di queste cinque azioni: prima la <b>annunci</b> ad alta voce, poi la fai. I poteri delle Persone possono concederne altre.</p>
-    <div class="passo"><div class="n">1</div><div><span class="v">Aprire una pila.</span> Gioca dalla mano una carta Ambito davanti a te, a faccia in su: è la prima Formazione di una nuova pila.</div></div>
-    <div class="passo"><div class="n">2</div><div><span class="v">Migliorare una pila.</span> Gioca dalla mano una carta Ambito sotto una tua pila aperta: è una Formazione in più, e le sue tre competenze si sommano a quelle della pila. Puoi farlo anche se la pila ha già una Persona.</div></div>
-    <div class="passo"><div class="n">3</div><div><span class="v">Inserire una persona.</span> Prendi una Persona dal mercato e mettila sopra una tua pila libera. La pila deve offrire <b>tutte e tre le sue ambizioni</b> (controllo 1). Il mercato si ripristina subito. Poi <b>attivi il potere</b> della Persona.</div></div>
-    <div class="passo"><div class="n">4</div><div><span class="v">Collocare una persona.</span> Gioca dalla mano una carta Ambito, come Lavoro, sopra una tua Persona in attesa. Le Formazioni della pila devono offrire <b>tutte e tre le icone del Lavoro</b> (controllo 2). Il set si <b>chiude</b>: giralo in orizzontale.</div></div>
+    <p><!--A-->Dalla seconda partita, a ogni giro si scopre un <b>evento</b> (vedi Gli eventi). <!--/A-->Nel tuo turno fai <b>una sola</b> di queste cinque azioni: prima la <b>annunci</b> ad alta voce, poi la fai. I poteri delle Persone possono concederne altre.</p>
+    <div class="passo"><div class="n">1</div><div><span class="v">Aprire una pila.</span> Gioca dalla mano una carta Ambito davanti a te, a faccia in su: è la prima Formazione di una nuova pila. Puoi avere quante pile vuoi.</div></div>
+    <div class="passo"><div class="n">2</div><div><span class="v">Migliorare una pila.</span> Gioca dalla mano una carta Ambito sotto una tua pila aperta: è una Formazione in più, e le sue tre competenze si sommano a quelle della pila. <b>Pila aperta</b> è ogni pila senza Lavoro, con o senza Persona: riceve ancora Formazioni, e gli altri possono rubarle carte con i poteri.</div></div>
+    <div class="passo"><div class="n">3</div><div><span class="v">Inserire una persona.</span> Prendi una Persona dal mercato e mettila sopra una tua <b>pila libera</b>, cioè senza Persona. La pila deve offrire <b>tutte e tre le sue ambizioni</b> (controllo 1). Il mercato si ripristina subito. Poi <b>attivi il potere</b> della Persona. Ora la Persona è <b>in attesa</b>: ha la formazione e aspetta un lavoro. Non vale ancora punti e si può perdere.</div></div>
+    <div class="passo"><div class="n">4</div><div><span class="v">Collocare una persona.</span> Gioca dalla mano una carta Ambito, come Lavoro, sopra una tua Persona in attesa. Le Formazioni della pila devono offrire <b>tutte e tre le icone del Lavoro</b> (controllo 2). Il set si chiude: giralo in orizzontale. Un <b>set chiuso</b> non riceve più carte, nessuno lo può toccare, e solo i set chiusi danno punti. Ora la Persona è <b>al lavoro</b>.</div></div>
     <div class="passo"><div class="n">5</div><div><span class="v">Pescare.</span> Pesca 2 carte Ambito. Il mercato non cambia. Chi pesca l'ultimo Ambito fa scattare la fine della partita: gli Ambiti non si rimescolano.</div></div>
     <p>Se non puoi fare nessuna azione, passi. Quando finisce il mazzo delle Persone, il mercato non si ripristina più.</p>
     <div class="nota dx">
@@ -417,9 +375,9 @@ table.punti tr > :last-child { border-radius: 0 1.2mm 1.2mm 0; }
   <div class="piede"><span>Collocamento · {{versione}}</span><span>CDS · prototipo 2026</span></div>
 </div></section>
 
-<!-- ============================================================ 7. IL JOLLY, TRE CONTROLLI -->
+<!-- ============================================================ 6. IL JOLLY, TRE CONTROLLI -->
 <section class="pagina"><div class="pannello">
-  <div class="testata"><span class="sx">Regolamento</span><span>07</span></div>
+  <div class="testata"><span class="sx">Regolamento</span><span>06</span></div>
   <div class="sezione">
     <div class="nota scura" style="margin-top: 0">
       <div class="etichetta">L'Ambito a faccia in giù: il jolly</div>
@@ -444,9 +402,9 @@ table.punti tr > :last-child { border-radius: 0 1.2mm 1.2mm 0; }
   <div class="piede"><span>Collocamento · {{versione}}</span><span>CDS · prototipo 2026</span></div>
 </div></section>
 
-<!-- ============================================================ 8. CONTROLLO 1 E 2 -->
+<!-- ============================================================ 7. CONTROLLO 1 E 2 -->
 <section class="pagina"><div class="pannello">
-  <div class="testata"><span class="sx">Regolamento</span><span>08</span></div>
+  <div class="testata"><span class="sx">Regolamento</span><span>07</span></div>
   <div class="sezione">
     <div class="occhiello">Controllo 1</div>
     <h2>La Persona entra</h2>
@@ -477,36 +435,51 @@ table.punti tr > :last-child { border-radius: 0 1.2mm 1.2mm 0; }
   <div class="piede"><span>Collocamento · {{versione}}</span><span>CDS · prototipo 2026</span></div>
 </div></section>
 
-<!-- ============================================================ 9. CONTROLLO 3, UN SET COMPLETO -->
+<!-- ============================================================ 8. CONTROLLO 3
+     Dal 15/12/2026 I punti e Un set completo hanno una pagina ciascuno (tolta la pagina delle parole del gioco):
+     qui la tabella è più grande e l'esempio sta nei due riquadri, come nei controlli 1 e 2. -->
 <section class="pagina"><div class="pannello">
-  <div class="testata"><span class="sx">Regolamento</span><span>09</span></div>
+  <div class="testata"><span class="sx">Regolamento</span><span>08</span></div>
   <div class="sezione">
     <div class="occhiello">Controllo 3</div>
     <h2>I punti</h2>
     <p>Solo adesso si confrontano la Persona e il suo Lavoro. Ogni set vale <b>5 punti</b>, più un bonus per le ambizioni della Persona che <b>combaciano</b> con le icone del Lavoro. Ogni icona si abbina una volta sola.</p>
-    <table class="punti">
+    <table class="punti grande">
       <tr><th>Combaciano</th><th>Base</th><th>Bonus</th><th>Totale</th></tr>
       <tr><td>nessuna</td><td>5</td><td>0</td><td>5</td></tr>
       <tr><td>1</td><td>5</td><td>2</td><td>7</td></tr>
       <tr><td>2</td><td>5</td><td>5</td><td>10</td></tr>
       <tr><td>3</td><td>5</td><td>11</td><td>16</td></tr>
     </table>
-    <p>Il Tecnico Paziente {{terna per 17}} e Direzione {{terna amb 17}} hanno in comune {{ico MA}} e {{ico CO}}: 2 combaciano, <b>10 punti</b>. Con Assistenza clienti {{terna amb 07}} combacerebbero tutte e tre: <b>16 punti</b>.</p>
-    <p class="piccolo">Un lavoro qualunque si trova sempre: è il lavoro dei sogni che fa la differenza.</p>
+    <div class="caso">
+      <div class="etichetta">10 punti</div>
+      <p>Il Tecnico Paziente {{terna per 17}} e Direzione {{terna amb 17}} hanno in comune {{ico MA}} e {{ico CO}}: 2 combaciano, <b>10 punti</b>.</p>
+    </div>
+    <div class="caso">
+      <div class="etichetta">16 punti</div>
+      <p>Con Assistenza clienti {{terna amb 07}} combacerebbero tutte e tre: <b>16 punti</b>.</p>
+    </div>
+    <p class="piccolo" style="margin-top: 3.4mm">Un lavoro qualunque si trova sempre: è il lavoro dei sogni che fa la differenza.</p>
   </div>
+  <div class="piede"><span>Collocamento · {{versione}}</span><span>CDS · prototipo 2026</span></div>
+</div></section>
+
+<!-- ============================================================ 9. UN SET COMPLETO -->
+<section class="pagina"><div class="pannello">
+  <div class="testata"><span class="sx">Regolamento</span><span>09</span></div>
   <div class="sezione">
     <div class="occhiello">Turno dopo turno</div>
     <h2>Un set completo</h2>
-    <div class="esempio-set">
-      <div class="figura" style="flex: 0 0 25mm; width: 25mm; height: 43mm; margin: 0">
-        <img class="carta" src="img/amb_08.jpg" style="left: 5mm; top: .5mm; width: 20mm">
-        <img class="carta" src="img/amb_13.jpg" style="left: 5mm; top: 5.2mm; width: 20mm">
-        <img class="carta" src="img/lav_17.jpg" style="left: 5mm; top: 9.9mm; width: 20mm">
-        <img class="carta" src="img/amb_17.jpg" style="left: 5mm; top: 14.6mm; width: 20mm">
-        <div class="numero" style="left: 2.2mm; top: 2.9mm">1</div>
-        <div class="numero" style="left: 2.2mm; top: 7.6mm">2</div>
-        <div class="numero" style="left: 2.2mm; top: 12.3mm">3</div>
-        <div class="numero" style="left: 2.2mm; top: 17mm">4</div>
+    <div class="esempio-set grande">
+      <div class="figura" style="flex: 0 0 42mm; width: 42mm; height: 72mm; margin: 0">
+        <img class="carta" src="img/amb_08.jpg" style="left: 8mm; top: .5mm; width: 34mm">
+        <img class="carta" src="img/amb_13.jpg" style="left: 8mm; top: 8.5mm; width: 34mm">
+        <img class="carta" src="img/lav_17.jpg" style="left: 8mm; top: 16.5mm; width: 34mm">
+        <img class="carta" src="img/amb_17.jpg" style="left: 8mm; top: 24.5mm; width: 34mm">
+        <div class="numero" style="left: 3.6mm; top: 4mm">1</div>
+        <div class="numero" style="left: 3.6mm; top: 12mm">2</div>
+        <div class="numero" style="left: 3.6mm; top: 20mm">3</div>
+        <div class="numero" style="left: 3.6mm; top: 28mm">4</div>
       </div>
       <div class="didascalie">
         <div class="etichetta">1° turno · Apri</div>
@@ -518,12 +491,12 @@ table.punti tr > :last-child { border-radius: 0 1.2mm 1.2mm 0; }
         <div class="etichetta">4° turno · Colloca</div>
         <p>Direzione: set chiuso, 10 punti</p>
       </div>
-      <div class="nota dx">
-        <div class="etichetta">Quante Formazioni servono</div>
-        <p>Di solito due. Ne basta una quando Formazione, Persona e Lavoro hanno le stesse tre icone: succede, e vale il massimo dei punti.</p>
-      </div>
     </div>
-    <p style="margin-bottom: 0">Le carte si sovrappongono sfalsate in verticale, così resta visibile la fila di icone di tutte. Ogni nuova Formazione va <b>sotto</b> le altre; la Persona va sopra le Formazioni; il Lavoro sopra la Persona.</p>
+    <p>Le carte si sovrappongono sfalsate in verticale, così resta visibile la fila di icone di tutte. Ogni nuova Formazione va <b>sotto</b> le altre; la Persona va sopra le Formazioni; il Lavoro sopra la Persona.</p>
+    <div class="nota dx">
+      <div class="etichetta">Quante Formazioni servono</div>
+      <p>Di solito due. Ne basta una quando Formazione, Persona e Lavoro hanno le stesse tre icone: succede, e vale il massimo dei punti.</p>
+    </div>
   </div>
   <div class="piede"><span>Collocamento · {{versione}}</span><span>CDS · prototipo 2026</span></div>
 </div></section>
@@ -602,6 +575,7 @@ table.punti tr > :last-child { border-radius: 0 1.2mm 1.2mm 0; }
 <!--A-->  <div class="sezione">
     <div class="occhiello">Uno a giro</div>
     <h2>Gli eventi</h2>
+    <p>Gli eventi si aggiungono <b>dalla seconda partita in poi</b>: la prima si gioca senza.</p>
     <p>All'inizio di ogni giro, prima del suo turno, chi ha iniziato la partita scopre il primo evento del mazzo e lo legge ad alta voce. L'evento vale per <b>tutto il giro</b>; al giro dopo se ne scopre un altro. Quando il mazzo finisce, si rimescolano.</p>
     <p>Chi vince Bonus assunzioni o Salario minimo tiene la carta: vale 2 punti a fine partita.</p>
     <div class="figura" style="height: 42mm">
