@@ -248,8 +248,9 @@ def svg_immagine(svg, larghezza_mm):
 
 
 # La seconda scatola stampata (novembre 2026) si distingue dalla prima del 28/10, che aveva L'Archistar: c'è scritto
-# V2 e in copertina c'è un altro personaggio, La Curiosa (Vittorio, 10/11/2026)
-EDIZIONE = "V2"
+# V2 e in copertina c'è un altro personaggio, La Curiosa (Vittorio, 10/11/2026). Dal 15/12/2026, col regolamento
+# riscritto dopo il playtest, è la V3 (Vittorio: «Chiamala V3»), scritta anche sul retro dei due libretti
+EDIZIONE = "V3"
 GAME_DESIGN = "Vittorio Guerrieri, Letizia Vaccarella, Pierpaolo Paoletti"  # sul retro, come sul libretto
 COPERTINA = "19"  # la Persona del fronte (prima L'Archistar, "03")
 # Le informazioni del gioco sotto l'immagine: (valore grande, etichetta). Durata decisa da Vittorio il
