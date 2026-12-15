@@ -169,6 +169,23 @@ p:has(.ico) + .piccolo { break-before: avoid; }
 /* in Preparazione la frase finale resta con l'ultimo passo */
 .passo + p:last-child { break-before: avoid; }
 .no { color: var(--magenta); font-weight: 700; }
+/* gli esempi con le carte vere (15/12/2026, Vittorio: «falli proprio con le immagini delle carte fisiche»): la pila
+   sfalsata come sul tavolo, con la fila di icone di ogni carta scoperta. --w è la larghezza delle carte, --k quante
+   carte stanno sotto la prima nella pila, --n la posizione di una carta (da 0, in cima) e --i quella di un'icona (da 0,
+   da sinistra). Sulle carte le icone hanno il centro a 10,6 + 11,2 i mm dal bordo sinistro e a 9,6 mm da quello alto
+   (grafica/carte_nuove.py), su 63 mm di larghezza: i cerchi pieni segnano dove si trova quello che serve, quelli
+   tratteggiati quello che manca. */
+.es { display: flex; align-items: flex-end; gap: 2.4mm; margin: .5mm 0 1.2mm; break-inside: avoid; break-after: avoid; }
+.pila-es { position: relative; flex: none; width: var(--w); height: calc(var(--w) * (1.397 + var(--k, 0) * .27)); }
+.pila-es img { position: absolute; left: 0; top: calc(var(--n, 0) * var(--w) * .27); width: var(--w); border-radius: .8mm; box-shadow: 0 .3mm .8mm rgba(23, 71, 77, .4); }
+.cerchio {
+  position: absolute; width: calc(var(--w) * .21); height: calc(var(--w) * .21);
+  left: calc(var(--w) * (.063 + var(--i) * .178)); top: calc(var(--w) * (var(--n, 0) * .27 + .047));
+  border: .4mm solid var(--rosa); border-radius: 50%; box-shadow: 0 0 0 .25mm var(--bianco);
+}
+.cerchio.manca { border-style: dashed; }
+.segno { flex: none; align-self: center; font-weight: 700; font-size: 13pt; line-height: 1; color: var(--magenta); }
+.es .did { font-size: 6pt; line-height: 1.15; text-align: center; margin-top: .7mm; font-weight: 600; font-stretch: 87.5%; }
 </style>
 </head>
 <body>
@@ -323,10 +340,23 @@ p:has(.ico) + .piccolo { break-before: avoid; }
   <p>Conta le icone di tutte le Formazioni della pila. Devono comprendere le tre ambizioni della Persona, <b>contate una per una</b>: due icone Digitale sulla Persona ne chiedono due nella pila. Le icone in più non servono, ma non fanno danno.</p>
   <div class="caso">
     <div class="etichetta">Non ancora</div>
+    <div class="es" style="--w: 12.5mm">
+      <div class="pila-es"><img src="img/amb_08.jpg"></div>
+      <div class="pila-es"><img src="img/lav_17.jpg"><div class="cerchio manca" style="--i: 1"></div></div>
+      <div class="segno">✗</div>
+    </div>
     <p>Nella pila c'è solo Ristorazione {{terna amb 08}}. Il Tecnico Paziente chiede {{terna per 17}}: manca {{ico DI}}. Non può entrare <span class="no">✗</span></p>
   </div>
   <div class="caso">
     <div class="etichetta">Adesso sì</div>
+    <div class="es" style="--w: 12.5mm">
+      <div class="pila-es" style="--k: 2">
+        <img src="img/amb_08.jpg"><img src="img/amb_13.jpg" style="--n: 1"><img src="img/lav_17.jpg" style="--n: 2">
+        <div class="cerchio" style="--i: 0"></div><div class="cerchio" style="--i: 1"></div>
+        <div class="cerchio" style="--n: 1; --i: 1"></div>
+      </div>
+      <div class="segno">✓</div>
+    </div>
     <p>In un turno successivo aggiungi Logistica {{terna amb 13}} con l'azione 2. Ora la pila offre {{terna amb 08}} {{terna amb 13}}: c'è tutto <span class="spunta">✓</span> Con l'azione 3, in un altro turno ancora, il Tecnico Paziente entra.</p>
   </div>
 </div>
@@ -337,10 +367,26 @@ p:has(.ico) + .piccolo { break-before: avoid; }
   <p>Il Lavoro è una carta Ambito che giochi dalla mano sopra la Persona. Le sue tre icone devono trovarsi tutte, contate una per una, fra le <b>Formazioni</b> della pila. La Persona non conta.</p>
   <div class="caso">
     <div class="etichetta">No</div>
+    <div class="es" style="--w: 12.5mm">
+      <div class="pila-es" style="--k: 2">
+        <img src="img/amb_08.jpg"><img src="img/amb_13.jpg" style="--n: 1"><img src="img/lav_17.jpg" style="--n: 2">
+      </div>
+      <div class="pila-es"><img src="img/amb_10.jpg"><div class="cerchio manca" style="--i: 2"></div></div>
+      <div class="segno">✗</div>
+    </div>
     <p>Risorse umane {{terna amb 10}} richiede {{ico CR}}, che le Formazioni non hanno <span class="no">✗</span></p>
   </div>
   <div class="caso">
     <div class="etichetta">Sì</div>
+    <div class="es" style="--w: 12.5mm">
+      <div class="pila-es" style="--k: 3">
+        <img src="img/amb_08.jpg"><img src="img/amb_13.jpg" style="--n: 1"><img src="img/lav_17.jpg" style="--n: 2">
+        <img src="img/amb_17.jpg" style="--n: 3">
+        <div class="cerchio" style="--i: 0"></div><div class="cerchio" style="--i: 1"></div>
+        <div class="cerchio" style="--n: 1; --i: 2"></div>
+      </div>
+      <div class="segno">✓</div>
+    </div>
     <p>Direzione {{terna amb 17}}: le Formazioni {{terna amb 08}} {{terna amb 13}} hanno tutte e tre le icone <span class="spunta">✓</span> Il set si chiude e si gira in orizzontale.</p>
   </div>
   <p class="piccolo">Se nessun Lavoro in mano va bene, migliora la pila o pesca: la Persona aspetta. Ma finché aspetta, gli altri possono portartela via.</p>
@@ -357,6 +403,25 @@ p:has(.ico) + .piccolo { break-before: avoid; }
     <tr><td>2</td><td>5</td><td>5</td><td>10</td></tr>
     <tr><td>3</td><td>5</td><td>11</td><td>16</td></tr>
   </table>
+  <div class="es" style="--w: 12.5mm; gap: 6mm; margin-left: 4mm">
+    <div>
+      <div class="pila-es" style="--k: 1">
+        <img src="img/lav_17.jpg"><img src="img/amb_17.jpg" style="--n: 1">
+        <div class="cerchio" style="--i: 0"></div><div class="cerchio" style="--i: 2"></div>
+        <div class="cerchio" style="--n: 1; --i: 0"></div><div class="cerchio" style="--n: 1; --i: 1"></div>
+      </div>
+      <div class="did">10 punti</div>
+    </div>
+    <div>
+      <div class="pila-es" style="--k: 1">
+        <img src="img/lav_17.jpg"><img src="img/amb_07.jpg" style="--n: 1">
+        <div class="cerchio" style="--i: 0"></div><div class="cerchio" style="--i: 1"></div><div class="cerchio" style="--i: 2"></div>
+        <div class="cerchio" style="--n: 1; --i: 0"></div><div class="cerchio" style="--n: 1; --i: 1"></div>
+        <div class="cerchio" style="--n: 1; --i: 2"></div>
+      </div>
+      <div class="did">16 punti</div>
+    </div>
+  </div>
   <p>Il Tecnico Paziente {{terna per 17}} e Direzione {{terna amb 17}} hanno in comune {{ico MA}} e {{ico CO}}: 2 combaciano, <b>10 punti</b>. Con Assistenza clienti {{terna amb 07}} combacerebbero tutte e tre: <b>16 punti</b>.</p>
   <p class="piccolo">Un lavoro qualunque si trova sempre: è il lavoro dei sogni che fa la differenza.</p>
 </div>
@@ -432,6 +497,11 @@ p:has(.ico) + .piccolo { break-before: avoid; }
   </ul>
   <div class="nota">
     <div class="etichetta">{{potere 6}}, un esempio</div>
+    <div class="es" style="--w: 12.5mm; gap: 4mm">
+      <div><div class="pila-es"><img src="img/lav_20.jpg"></div><div class="did">la tua Persona</div></div>
+      <div><div class="pila-es"><img src="img/lav_17.jpg"></div><div class="did">al mercato</div></div>
+      <div class="segno" style="align-self: flex-start; margin-top: 6mm">✗</div>
+    </div>
     <p>Hai inserito una Persona con {{potere 6}}. Prima del tuo prossimo turno Anna annuncia: «Inserisco il Tecnico Paziente». Tu dici: «{{potere 6}}». Anna non può prendere quella Persona. Sceglie un'altra azione: pescare, giocare un Ambito, o anche inserire un'altra Persona. Se non ha altro da fare, passa.</p>
   </div>
 </div>

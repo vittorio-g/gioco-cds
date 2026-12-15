@@ -132,11 +132,6 @@ table.punti td { background: var(--bianco); text-align: center; padding: .8mm 1m
 table.punti td:last-child { font-weight: 700; font-stretch: 75%; font-size: 11.5pt; color: var(--magenta); line-height: 1.2; }
 table.punti tr > :first-child { border-radius: 1.2mm 0 0 1.2mm; }
 table.punti tr > :last-child { border-radius: 0 1.2mm 1.2mm 0; }
-/* la tabella grande, sulla pagina del controllo 3 */
-table.punti.grande { border-spacing: 0 1.3mm; margin: 1.6mm 0 3mm; }
-table.punti.grande th { font-size: 8pt; padding: 2.2mm 1mm; }
-table.punti.grande td { font-size: 10.5pt; padding: 1.7mm 1mm; }
-table.punti.grande td:last-child { font-size: 13.5pt; }
 
 /* poteri */
 .poteri { display: grid; grid-template-columns: 1fr 1fr; gap: 2.8mm; margin: 2.4mm .6mm 3.4mm; }
@@ -182,10 +177,29 @@ table.punti.grande td:last-child { font-size: 13.5pt; }
 .esempio-set .didascalie .etichetta { margin-bottom: .2mm; }
 .esempio-set .didascalie p { margin-bottom: 1.6mm; }
 .esempio-set .nota { flex: 1; margin: 0 .8mm 0 0; }
-/* sulla sua pagina: carte grandi e didascalie accanto, la nota sotto */
-.esempio-set.grande { gap: 4mm; margin: 2mm 0 3.4mm; }
-.esempio-set.grande .didascalie { flex: 1; font-size: 9.6pt; padding-top: 1mm; }
-.esempio-set.grande .didascalie p { margin-bottom: 3.4mm; }
+
+/* gli esempi con le carte vere, come nel libretto formato carta (15/12/2026): la pila sfalsata come sul tavolo, con
+   la fila di icone di ogni carta scoperta. --w è la larghezza delle carte, --k quante carte stanno sotto la prima,
+   --n la posizione di una carta nella pila (da 0, in cima) e --i quella di un'icona (da 0, da sinistra); sulle carte
+   le icone hanno il centro a 10,6 + 11,2 i mm dal bordo sinistro e a 9,6 mm da quello alto, su 63 mm di larghezza.
+   Cerchi pieni dove si trova quello che serve, tratteggiati su quello che manca. */
+.es { display: flex; align-items: flex-end; gap: 3.6mm; }
+.pila-es { position: relative; flex: none; width: var(--w); height: calc(var(--w) * (1.397 + var(--k, 0) * .27)); }
+.pila-es img { position: absolute; left: 0; top: calc(var(--n, 0) * var(--w) * .27); width: var(--w); border-radius: 1.2mm; box-shadow: 0 .5mm 1.3mm rgba(23, 71, 77, .4); }
+.cerchio {
+  position: absolute; width: calc(var(--w) * .21); height: calc(var(--w) * .21);
+  left: calc(var(--w) * (.063 + var(--i) * .178)); top: calc(var(--w) * (var(--n, 0) * .27 + .047));
+  border: .55mm solid var(--rosa); border-radius: 50%; box-shadow: 0 0 0 .35mm var(--bianco);
+}
+.cerchio.manca { border-style: dashed; }
+.segno { flex: none; align-self: center; font-weight: 700; font-size: 20pt; line-height: 1; color: var(--magenta); }
+.es .did { font-size: 7.4pt; line-height: 1.2; text-align: center; margin-top: 1mm; font-weight: 600; font-stretch: 87.5%; }
+.con-carte { display: flex; align-items: center; gap: 5mm; }
+.caso.con-carte { padding: 3mm 4mm; margin: 3.2mm .8mm; }
+.con-carte > .es { flex: 0 0 55mm; }
+.con-carte > .testo { flex: 1; }
+.tab-es { display: flex; gap: 6mm; align-items: flex-start; margin: .6mm 0 2.2mm; }
+.tab-es table.punti { flex: 1; width: auto; margin: 0; }
 
 /* copertina e retro */
 .copertina { padding: 0; }
@@ -402,84 +416,135 @@ table.punti.grande td:last-child { font-size: 13.5pt; }
   <div class="piede"><span>Collocamento · {{versione}}</span><span>CDS · prototipo 2026</span></div>
 </div></section>
 
-<!-- ============================================================ 7. CONTROLLO 1 E 2 -->
+<!-- ============================================================ 7. CONTROLLO 1
+     Dal 15/12/2026 gli esempi dei controlli mostrano le carte vere (Vittorio): la pila sfalsata come sul tavolo, il
+     segno sì o no, i cerchi sulle icone. Ogni controllo ha la sua pagina; I punti torna sulla pagina del set completo. -->
 <section class="pagina"><div class="pannello">
   <div class="testata"><span class="sx">Regolamento</span><span>07</span></div>
   <div class="sezione">
     <div class="occhiello">Controllo 1</div>
     <h2>La Persona entra</h2>
     <p>Conta le icone di tutte le Formazioni della pila. Devono comprendere le tre ambizioni della Persona, <b>contate una per una</b>: due icone Digitale sulla Persona ne chiedono due nella pila. Le icone in più non servono, ma non fanno danno.</p>
-    <div class="caso">
-      <div class="etichetta">Non ancora</div>
-      <p>Nella pila c'è solo Ristorazione {{terna amb 08}}. Il Tecnico Paziente chiede {{terna per 17}}: manca {{ico DI}}. Non può entrare <span class="no">✗</span></p>
+    <div class="caso con-carte">
+      <div class="es" style="--w: 21mm">
+        <div class="pila-es"><img src="img/amb_08.jpg"></div>
+        <div class="pila-es"><img src="img/lav_17.jpg"><div class="cerchio manca" style="--i: 1"></div></div>
+        <div class="segno">✗</div>
+      </div>
+      <div class="testo">
+        <div class="etichetta">Non ancora</div>
+        <p>Nella pila c'è solo Ristorazione {{terna amb 08}}. Il Tecnico Paziente chiede {{terna per 17}}: manca {{ico DI}}. Non può entrare <span class="no">✗</span></p>
+      </div>
     </div>
-    <div class="caso">
-      <div class="etichetta">Adesso sì</div>
-      <p>In un turno successivo aggiungi Logistica {{terna amb 13}} con l'azione 2. Ora la pila offre {{terna amb 08}} {{terna amb 13}}: c'è tutto <span class="spunta">✓</span> Con l'azione 3, in un altro turno ancora, il Tecnico Paziente entra.</p>
+    <div class="caso con-carte">
+      <div class="es" style="--w: 21mm">
+        <div class="pila-es" style="--k: 2">
+          <img src="img/amb_08.jpg"><img src="img/amb_13.jpg" style="--n: 1"><img src="img/lav_17.jpg" style="--n: 2">
+          <div class="cerchio" style="--i: 0"></div><div class="cerchio" style="--i: 1"></div>
+          <div class="cerchio" style="--n: 1; --i: 1"></div>
+        </div>
+        <div class="segno">✓</div>
+      </div>
+      <div class="testo">
+        <div class="etichetta">Adesso sì</div>
+        <p>In un turno successivo aggiungi Logistica {{terna amb 13}} con l'azione 2. Ora la pila offre {{terna amb 08}} {{terna amb 13}}: c'è tutto <span class="spunta">✓</span> Con l'azione 3, in un altro turno ancora, il Tecnico Paziente entra.</p>
+      </div>
     </div>
   </div>
+  <div class="piede"><span>Collocamento · {{versione}}</span><span>CDS · prototipo 2026</span></div>
+</div></section>
+
+<!-- ============================================================ 8. CONTROLLO 2 -->
+<section class="pagina"><div class="pannello">
+  <div class="testata"><span class="sx">Regolamento</span><span>08</span></div>
   <div class="sezione">
     <div class="occhiello">Controllo 2</div>
     <h2>Il Lavoro chiude</h2>
     <p>Il Lavoro è una carta Ambito che giochi dalla mano sopra la Persona. Le sue tre icone devono trovarsi tutte, contate una per una, fra le <b>Formazioni</b> della pila. La Persona non conta.</p>
-    <div class="caso">
-      <div class="etichetta">No</div>
-      <p>Risorse umane {{terna amb 10}} richiede {{ico CR}}, che le Formazioni non hanno <span class="no">✗</span></p>
+    <div class="caso con-carte">
+      <div class="es" style="--w: 21mm">
+        <div class="pila-es" style="--k: 2">
+          <img src="img/amb_08.jpg"><img src="img/amb_13.jpg" style="--n: 1"><img src="img/lav_17.jpg" style="--n: 2">
+        </div>
+        <div class="pila-es"><img src="img/amb_10.jpg"><div class="cerchio manca" style="--i: 2"></div></div>
+        <div class="segno">✗</div>
+      </div>
+      <div class="testo">
+        <div class="etichetta">No</div>
+        <p>Risorse umane {{terna amb 10}} richiede {{ico CR}}, che le Formazioni non hanno <span class="no">✗</span></p>
+      </div>
     </div>
-    <div class="caso">
-      <div class="etichetta">Sì</div>
-      <p>Direzione {{terna amb 17}}: le Formazioni {{terna amb 08}} {{terna amb 13}} hanno tutte e tre le icone <span class="spunta">✓</span> Il set si chiude e si gira in orizzontale.</p>
+    <div class="caso con-carte">
+      <div class="es" style="--w: 21mm">
+        <div class="pila-es" style="--k: 3">
+          <img src="img/amb_08.jpg"><img src="img/amb_13.jpg" style="--n: 1"><img src="img/lav_17.jpg" style="--n: 2">
+          <img src="img/amb_17.jpg" style="--n: 3">
+          <div class="cerchio" style="--i: 0"></div><div class="cerchio" style="--i: 1"></div>
+          <div class="cerchio" style="--n: 1; --i: 2"></div>
+        </div>
+        <div class="segno">✓</div>
+      </div>
+      <div class="testo">
+        <div class="etichetta">Sì</div>
+        <p>Direzione {{terna amb 17}}: le Formazioni {{terna amb 08}} {{terna amb 13}} hanno tutte e tre le icone <span class="spunta">✓</span> Il set si chiude e si gira in orizzontale.</p>
+      </div>
     </div>
     <p class="piccolo">Se nessun Lavoro in mano va bene, migliora la pila o pesca: la Persona aspetta. Ma finché aspetta, gli altri possono portartela via.</p>
   </div>
   <div class="piede"><span>Collocamento · {{versione}}</span><span>CDS · prototipo 2026</span></div>
 </div></section>
 
-<!-- ============================================================ 8. CONTROLLO 3
-     Dal 15/12/2026 I punti e Un set completo hanno una pagina ciascuno (tolta la pagina delle parole del gioco):
-     qui la tabella è più grande e l'esempio sta nei due riquadri, come nei controlli 1 e 2. -->
+<!-- ============================================================ 9. CONTROLLO 3, UN SET COMPLETO -->
 <section class="pagina"><div class="pannello">
-  <div class="testata"><span class="sx">Regolamento</span><span>08</span></div>
+  <div class="testata"><span class="sx">Regolamento</span><span>09</span></div>
   <div class="sezione">
     <div class="occhiello">Controllo 3</div>
     <h2>I punti</h2>
     <p>Solo adesso si confrontano la Persona e il suo Lavoro. Ogni set vale <b>5 punti</b>, più un bonus per le ambizioni della Persona che <b>combaciano</b> con le icone del Lavoro. Ogni icona si abbina una volta sola.</p>
-    <table class="punti grande">
-      <tr><th>Combaciano</th><th>Base</th><th>Bonus</th><th>Totale</th></tr>
-      <tr><td>nessuna</td><td>5</td><td>0</td><td>5</td></tr>
-      <tr><td>1</td><td>5</td><td>2</td><td>7</td></tr>
-      <tr><td>2</td><td>5</td><td>5</td><td>10</td></tr>
-      <tr><td>3</td><td>5</td><td>11</td><td>16</td></tr>
-    </table>
-    <div class="caso">
-      <div class="etichetta">10 punti</div>
-      <p>Il Tecnico Paziente {{terna per 17}} e Direzione {{terna amb 17}} hanno in comune {{ico MA}} e {{ico CO}}: 2 combaciano, <b>10 punti</b>.</p>
+    <div class="tab-es">
+      <table class="punti">
+        <tr><th>Combaciano</th><th>Base</th><th>Bonus</th><th>Totale</th></tr>
+        <tr><td>nessuna</td><td>5</td><td>0</td><td>5</td></tr>
+        <tr><td>1</td><td>5</td><td>2</td><td>7</td></tr>
+        <tr><td>2</td><td>5</td><td>5</td><td>10</td></tr>
+        <tr><td>3</td><td>5</td><td>11</td><td>16</td></tr>
+      </table>
+      <div class="es" style="--w: 15mm; gap: 5mm">
+        <div>
+          <div class="pila-es" style="--k: 1">
+            <img src="img/lav_17.jpg"><img src="img/amb_17.jpg" style="--n: 1">
+            <div class="cerchio" style="--i: 0"></div><div class="cerchio" style="--i: 2"></div>
+            <div class="cerchio" style="--n: 1; --i: 0"></div><div class="cerchio" style="--n: 1; --i: 1"></div>
+          </div>
+          <div class="did">10 punti</div>
+        </div>
+        <div>
+          <div class="pila-es" style="--k: 1">
+            <img src="img/lav_17.jpg"><img src="img/amb_07.jpg" style="--n: 1">
+            <div class="cerchio" style="--i: 0"></div><div class="cerchio" style="--i: 1"></div><div class="cerchio" style="--i: 2"></div>
+            <div class="cerchio" style="--n: 1; --i: 0"></div><div class="cerchio" style="--n: 1; --i: 1"></div>
+            <div class="cerchio" style="--n: 1; --i: 2"></div>
+          </div>
+          <div class="did">16 punti</div>
+        </div>
+      </div>
     </div>
-    <div class="caso">
-      <div class="etichetta">16 punti</div>
-      <p>Con Assistenza clienti {{terna amb 07}} combacerebbero tutte e tre: <b>16 punti</b>.</p>
-    </div>
-    <p class="piccolo" style="margin-top: 3.4mm">Un lavoro qualunque si trova sempre: è il lavoro dei sogni che fa la differenza.</p>
+    <p>Il Tecnico Paziente {{terna per 17}} e Direzione {{terna amb 17}} hanno in comune {{ico MA}} e {{ico CO}}: 2 combaciano, <b>10 punti</b>. Con Assistenza clienti {{terna amb 07}} combacerebbero tutte e tre: <b>16 punti</b>.</p>
+    <p class="piccolo">Un lavoro qualunque si trova sempre: è il lavoro dei sogni che fa la differenza.</p>
   </div>
-  <div class="piede"><span>Collocamento · {{versione}}</span><span>CDS · prototipo 2026</span></div>
-</div></section>
-
-<!-- ============================================================ 9. UN SET COMPLETO -->
-<section class="pagina"><div class="pannello">
-  <div class="testata"><span class="sx">Regolamento</span><span>09</span></div>
   <div class="sezione">
     <div class="occhiello">Turno dopo turno</div>
     <h2>Un set completo</h2>
-    <div class="esempio-set grande">
-      <div class="figura" style="flex: 0 0 42mm; width: 42mm; height: 72mm; margin: 0">
-        <img class="carta" src="img/amb_08.jpg" style="left: 8mm; top: .5mm; width: 34mm">
-        <img class="carta" src="img/amb_13.jpg" style="left: 8mm; top: 8.5mm; width: 34mm">
-        <img class="carta" src="img/lav_17.jpg" style="left: 8mm; top: 16.5mm; width: 34mm">
-        <img class="carta" src="img/amb_17.jpg" style="left: 8mm; top: 24.5mm; width: 34mm">
-        <div class="numero" style="left: 3.6mm; top: 4mm">1</div>
-        <div class="numero" style="left: 3.6mm; top: 12mm">2</div>
-        <div class="numero" style="left: 3.6mm; top: 20mm">3</div>
-        <div class="numero" style="left: 3.6mm; top: 28mm">4</div>
+    <div class="esempio-set">
+      <div class="figura" style="flex: 0 0 25mm; width: 25mm; height: 43mm; margin: 0">
+        <img class="carta" src="img/amb_08.jpg" style="left: 5mm; top: .5mm; width: 20mm">
+        <img class="carta" src="img/amb_13.jpg" style="left: 5mm; top: 5.2mm; width: 20mm">
+        <img class="carta" src="img/lav_17.jpg" style="left: 5mm; top: 9.9mm; width: 20mm">
+        <img class="carta" src="img/amb_17.jpg" style="left: 5mm; top: 14.6mm; width: 20mm">
+        <div class="numero" style="left: 2.2mm; top: 2.9mm">1</div>
+        <div class="numero" style="left: 2.2mm; top: 7.6mm">2</div>
+        <div class="numero" style="left: 2.2mm; top: 12.3mm">3</div>
+        <div class="numero" style="left: 2.2mm; top: 17mm">4</div>
       </div>
       <div class="didascalie">
         <div class="etichetta">1° turno · Apri</div>
@@ -491,12 +556,12 @@ table.punti.grande td:last-child { font-size: 13.5pt; }
         <div class="etichetta">4° turno · Colloca</div>
         <p>Direzione: set chiuso, 10 punti</p>
       </div>
+      <div class="nota dx">
+        <div class="etichetta">Quante Formazioni servono</div>
+        <p>Di solito due. Ne basta una quando Formazione, Persona e Lavoro hanno le stesse tre icone: succede, e vale il massimo dei punti.</p>
+      </div>
     </div>
-    <p>Le carte si sovrappongono sfalsate in verticale, così resta visibile la fila di icone di tutte. Ogni nuova Formazione va <b>sotto</b> le altre; la Persona va sopra le Formazioni; il Lavoro sopra la Persona.</p>
-    <div class="nota dx">
-      <div class="etichetta">Quante Formazioni servono</div>
-      <p>Di solito due. Ne basta una quando Formazione, Persona e Lavoro hanno le stesse tre icone: succede, e vale il massimo dei punti.</p>
-    </div>
+    <p style="margin-bottom: 0">Le carte si sovrappongono sfalsate in verticale, così resta visibile la fila di icone di tutte. Ogni nuova Formazione va <b>sotto</b> le altre; la Persona va sopra le Formazioni; il Lavoro sopra la Persona.</p>
   </div>
   <div class="piede"><span>Collocamento · {{versione}}</span><span>CDS · prototipo 2026</span></div>
 </div></section>
@@ -552,9 +617,16 @@ table.punti.grande td:last-child { font-size: 13.5pt; }
 <section class="pagina"><div class="pannello">
   <div class="testata"><span class="sx">Regolamento</span><span>12</span></div>
   <div class="sezione">
-    <div class="nota" style="margin-top: 0">
-      <div class="etichetta">{{potere 6}}, un esempio</div>
-      <p>Hai inserito una Persona con {{potere 6}}. Prima del tuo prossimo turno Anna annuncia: «Inserisco il Tecnico Paziente». Tu dici: «{{potere 6}}». Anna non può prendere quella Persona. Sceglie un'altra azione: pescare, giocare un Ambito, o anche inserire un'altra Persona. Se non ha altro da fare, passa.</p>
+    <div class="nota con-carte" style="margin-top: 0">
+      <div class="es" style="--w: 19mm; gap: 4mm; flex-basis: 52mm">
+        <div><div class="pila-es"><img src="img/lav_20.jpg"></div><div class="did">la tua Persona</div></div>
+        <div><div class="pila-es"><img src="img/lav_17.jpg"></div><div class="did">al mercato</div></div>
+        <div class="segno" style="align-self: flex-start; margin-top: 10mm">✗</div>
+      </div>
+      <div class="testo">
+        <div class="etichetta">{{potere 6}}, un esempio</div>
+        <p>Hai inserito una Persona con {{potere 6}}. Prima del tuo prossimo turno Anna annuncia: «Inserisco il Tecnico Paziente». Tu dici: «{{potere 6}}». Anna non può prendere quella Persona. Sceglie un'altra azione: pescare, giocare un Ambito, o anche inserire un'altra Persona. Se non ha altro da fare, passa.</p>
+      </div>
     </div>
   </div>
   <div class="sezione">

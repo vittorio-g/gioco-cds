@@ -6,8 +6,8 @@ sul lato lungo, e da tagliare al laser.
     py -3 grafica/pnp.py B        # una sola
 
 Per il playtest a confronto di novembre 2026 ci sono due versioni: A con le carte evento, B senza.
-Scrive grafica/stampa/collocamento_pnp_A_con_eventi.pdf (38 pagine, 19 fogli) e
-collocamento_pnp_B_senza_eventi.pdf (36 pagine, 18 fogli), e i file di taglio in grafica/stampa/taglio/.
+Scrive grafica/stampa/collocamento_pnp_A_con_eventi.pdf (40 pagine, 20 fogli) e
+collocamento_pnp_B_senza_eventi.pdf (38 pagine, 19 fogli), e i file di taglio in grafica/stampa/taglio/.
 Le immagini che servono le prepara in grafica/stampa/pnp_img/.
 
 - Fogli 1-7: le 60 Persone, col potere scritto sulla carta (grafica/dati/poteri.json,
@@ -17,7 +17,7 @@ Le immagini che servono le prepara in grafica/stampa/pnp_img/.
   riassunto (da un lato il turno, dall'altro punti e poteri) e le carte evento 10-12; restano vuoti
   gli ultimi due posti, in basso al centro e a destra.
 - Versione B, foglio 15: le 4 carte riassunto della B, negli stessi posti; il resto del foglio è bianco.
-- Poi due fogli (32 pagine dal 15/12/2026, prima 36): il regolamento della versione in libretto formato carta (pitch/regolamento_carta_A.pdf o
+- Poi tre fogli (36 pagine, con gli esempi dei controlli fatti con le carte vere): il regolamento della versione in libretto formato carta (pitch/regolamento_carta_A.pdf o
   _B.pdf, pagine 63 x 88 mm), per metterlo nella scatola (dal 10/11/2026; prima un foglio A4 da piegare a
   fisarmonica, prima ancora un libretto A5). Su ogni facciata quattro coppie di pagine affiancate, ruotate,
   con 2 mm di abbondanza e i crocini sul fronte: tagliate, piegate a metà e infilate una nell'altra fanno il

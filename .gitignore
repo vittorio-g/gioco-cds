@@ -34,6 +34,7 @@ pitch/_libretto.html
 grafica/stampa/collocamento_scatola_anteprima.png
 grafica/stampa/collocamento_scatola_fronte.png
 pitch/_anteprima_libretto_*.png
+pitch/_anteprima_esempi_*.png
 
 # Il documento sul playtest: su GitHub il sorgente e lo script delle figure, PDF e immagini su Drive.
 playtest/*.pdf
