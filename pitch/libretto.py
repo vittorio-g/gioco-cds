@@ -10,8 +10,9 @@ Il regolamento di Collocamento nello stile delle carte: da HTML a PDF con Edge, 
   pitch/regolamento_carta_A.pdf e _B.pdf, una pagina 63 x 88 per pagina; le pagine devono essere un
   multiplo di 4, e grafica/pnp.py le impagina a due a due sui fogli A4. Ha preso il posto del foglio A4
   da piegare a fisarmonica (pitch/regolamento_a4_piegato.html, tolto: è nella storia di git).
-- a5: il libretto di 12 pagine A5 (pitch/regolamento_a5.html, PDF regolamento_a5_A.pdf e _B.pdf), che resta
-  perché si consulta meglio; grafica/pnp.py lo rifà fuori dal print and play.
+- a5: il libretto di 16 pagine A5 (pitch/regolamento_a5.html, PDF regolamento_a5_A.pdf e _B.pdf), che resta
+  perché si consulta meglio; grafica/pnp.py lo rifà fuori dal print and play. Ripete parole e concetti del
+  libretto formato carta, che è la fonte delle regole (riallineato il 15/12/2026: prima erano 12 pagine).
 
 Riempie i segnaposto (nomi ed effetti dei poteri da grafica/dati/poteri.json, icone delle carte da
 mazzi/), scrive pitch/_libretto.html e lo stampa. Si ferma se qualcosa trabocca dalla sua colonna o
@@ -43,7 +44,7 @@ VERSIONI = {"A": "con eventi", "B": "senza eventi"}
 # formato: (sorgente, pagine, nome del PDF); pagine None = un multiplo di 4 qualunque (il libretto si pinza)
 FORMATI = {
     "carta": (QUI / "regolamento_carta.html", None, "regolamento_carta_{}.pdf"),
-    "a5": (QUI / "regolamento_a5.html", 12, "regolamento_a5_{}.pdf"),
+    "a5": (QUI / "regolamento_a5.html", 16, "regolamento_a5_{}.pdf"),
 }
 
 

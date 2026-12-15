@@ -22,11 +22,13 @@ Le immagini che servono le prepara in grafica/stampa/pnp_img/.
   fisarmonica, prima ancora un libretto A5). Su ogni facciata quattro coppie di pagine affiancate, ruotate,
   con 2 mm di abbondanza e i crocini sul fronte: tagliate, piegate a metà e infilate una nell'altra fanno il
   libretto, da pinzare nel dorso. Non si plastifica. Lo rifà ogni volta pitch/libretto.py (HTML stampato da
-  Edge), dopo pitch/figure.py per le immagini. Fuori dal print and play rifà anche il libretto A5 di 12
+  Edge), dopo pitch/figure.py per le immagini. Fuori dal print and play rifà anche il libretto A5 di 16
   pagine, più comodo da consultare (Vittorio, 10/11/2026): grafica/stampa/collocamento_regolamento_a5_A.pdf
   e _B.pdf, con lo stesso testo.
 - Ultimo foglio: la scatola della versione (grafica/scatola.py), A4 orizzontale, solo fronte, col retro
   bianco. Non si plastifica: si incolla su due cartoncini e si taglia al laser (lavoro 11).
+- A parte: collocamento_pnp_A_dopo_gli_ambiti.pdf e _B_, i fogli dal 15 alla scatola, per ristamparli da soli
+  se la stampante si ferma dopo gli Ambiti.
 
 Carte riassunto, regolamento e intestazioni dei fogli che cambiano dicono la versione, perché i
 materiali dei due tavoli non si mescolino. I token obiettivo non ci sono più dal playtest di novembre.
@@ -354,6 +356,13 @@ for versione in [v.upper() for v in sys.argv[1:]] or list(VERSIONI):
     tutto.close()
     completo.replace(pdf)
     print(f"  + la scatola in fondo: {len(fitz.open(pdf))} pagine, {len(fitz.open(pdf)) // 2} fogli")
+
+    # la coda, dal foglio 15 alla scatola: da ristampare da sola se la stampante si ferma dopo gli Ambiti, come
+    # l'11/11/2026. Persone e Ambiti sono i primi 14 fogli, 28 facciate
+    coda = fitz.open()
+    coda.insert_pdf(fitz.open(pdf), from_page=28)
+    coda.save(STAMPA / f"collocamento_pnp_{versione}_dopo_gli_ambiti.pdf", garbage=3, deflate=True)
+    print(f"grafica/stampa/collocamento_pnp_{versione}_dopo_gli_ambiti.pdf: {len(coda)} pagine, dal foglio 15")
 for vecchio in STAMPA.glob("collocamento_pnp_dorsi_*"):
     vecchio.unlink()
 

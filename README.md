@@ -50,13 +50,23 @@ La cartella è privata: si apre con l'account Google di Vittorio.
 
 ## Ripartire da un altro computer
 
-Servono Git, Node 22 o successivo, Python 3 con PyMuPDF e Pillow, pdflatex (per i PDF da stampare), Microsoft Edge e Wrangler (`npm install -g wrangler`).
+**Il computer da tenere sempre pronto è il PC di Ema (`PC_vecchio_ema`)**: l'ha stabilito Vittorio il 15 dicembre 2026. Lì deve esserci tutto quello che serve per rifare grafica, print and play, regolamenti e tavolo online, così si riparte senza installare niente:
+
+- Git, con il progetto clonato e aggiornato;
+- Node 22 o successivo;
+- Python 3 con PyMuPDF, Pillow e NumPy (`py -3 -m pip install pymupdf pillow numpy`);
+- pdflatex con TikZ (per i PDF da stampare);
+- Microsoft Edge, che stampa i regolamenti col carattere Bahnschrift di Windows;
+- Wrangler (`npm install -g wrangler`), collegato all'account Cloudflare del Worker `collocamento`;
+- le immagini da Drive (vedi sopra) al loro posto: `grafica/pdf/`, `grafica/illustrazioni/`, `grafica/carte_v2/`, `grafica/dorsi_proposte/`.
+
+Quando il progetto comincia a usare uno strumento nuovo, va installato anche lì. Su qualunque altro computer servono le stesse cose, con questi passi:
 
 1. **Scaricare il progetto.**
    ```bash
    git clone https://github.com/vittorio-g/gioco-cds
    ```
-2. **Recuperare le immagini.** Scaricare da Drive la cartella `pdf` e metterla dentro `grafica/`. Serve solo per rifare la grafica: il tavolo funziona già con quello che c'è nel repository.
+2. **Recuperare le immagini.** Scaricare da Drive le cartelle `pdf`, `illustrazioni`, `carte_v2` e `dorsi_proposte` e metterle dentro `grafica/`. Servono solo per rifare la grafica, il print and play e i regolamenti: il tavolo funziona già con quello che c'è nel repository.
 3. **Collegare Cloudflare.** `wrangler login`, con l'account che ospita il Worker `collocamento`.
 
 I comandi qui sotto si danno dalla cartella del progetto.
@@ -139,7 +149,7 @@ Scrive le due versioni del playtest a confronto (novembre 2026), da stampare ogn
 | poi 3 | Il regolamento della versione, già imposto: un libretto formato carta di 36 pagine, nove fogli da 88 x 126 da tagliare (lavoro 12 del laser), piegare a metà e pinzare; sul terzo foglio A4 tre posti restano bianchi |
 | ultimo | La scatola della versione, A4 orizzontale, solo fronte (il retro è bianco): non si plastifica, si incolla su due cartoncini e si taglia al laser |
 
-Lo script scrive anche `grafica/stampa/collocamento_regolamento_a4_A.pdf` e `_B.pdf`, solo i tre fogli del regolamento, da stampare a parte con le stesse impostazioni. Il regolamento è un libretto grande come una carta (63 x 88 mm, 36 pagine dal 10 dicembre 2026, con il regolamento riscritto dopo il playtest), così sta nella scatola sopra le carte: su ogni facciata quattro coppie di pagine con i crocini, e sul fronte i marker del lavoro 12 del laser (marker 36-38, assegnato da LASER l'11 novembre 2026; taglio in `grafica/stampa/taglio/collocamento_libretto_taglio.svg`, quattro posti da 88 x 126 ad angoli vivi, la piega a mano); tagliate, piegate a metà, infilate una nell'altra e pinzate nel dorso fanno il libretto. Non si plastifica. Se le pagine non sono un multiplo di 4, `libretto.py` aggiunge pagine per gli appunti prima del retro. Il sorgente è `pitch/regolamento_carta.html`: i pezzi di una sola versione stanno fra i commenti `A` e `/A` o `B` e `/B`, e `pitch/libretto.py` ne stampa le due versioni (con `a5` stampa il libretto A5, `pitch/regolamento_a5.html`, che resta per consultarlo: `pnp.py` lo rifà ogni volta in `grafica/stampa/collocamento_regolamento_a5_A.pdf` e `_B.pdf`).
+Lo script scrive anche `grafica/stampa/collocamento_regolamento_a4_A.pdf` e `_B.pdf`, solo i tre fogli del regolamento, da stampare a parte con le stesse impostazioni, e `collocamento_pnp_A_dopo_gli_ambiti.pdf` e `_B_`, il print and play dal foglio 15 alla scatola, da ristampare da solo se la stampante si ferma dopo gli Ambiti. Il regolamento è un libretto grande come una carta (63 x 88 mm, 36 pagine dal 10 dicembre 2026, con il regolamento riscritto dopo il playtest), così sta nella scatola sopra le carte: su ogni facciata quattro coppie di pagine con i crocini, e sul fronte i marker del lavoro 12 del laser (marker 36-38, assegnato da LASER l'11 novembre 2026; taglio in `grafica/stampa/taglio/collocamento_libretto_taglio.svg`, quattro posti da 88 x 126 ad angoli vivi, la piega a mano); tagliate, piegate a metà, infilate una nell'altra e pinzate nel dorso fanno il libretto. Non si plastifica. Se le pagine non sono un multiplo di 4, `libretto.py` aggiunge pagine per gli appunti prima del retro. Il sorgente è `pitch/regolamento_carta.html`: i pezzi di una sola versione stanno fra i commenti `A` e `/A` o `B` e `/B`, e `pitch/libretto.py` ne stampa le due versioni (con `a5` stampa il libretto A5 di 16 pagine, `pitch/regolamento_a5.html`, che resta per consultarlo: ripete le parole del libretto formato carta, che è la fonte delle regole, e `pnp.py` lo rifà ogni volta in `grafica/stampa/collocamento_regolamento_a5_A.pdf` e `_B.pdf`).
 
 Carte e riassunti hanno un solo colore di fondo fino al bordo e 2 mm di abbondanza per lato su tutte e due le facciate: uno scarto del taglio non si vede. Testi e simboli stanno ad almeno 3 mm dal taglio. Sul fronte di ogni foglio di carte ci sono tre marker ArUco da 5 mm, con cui il laser di aira trova il foglio con la telecamera (dal 5 novembre 2026, al posto dei crocini): le pagine coi marker vengono da `laser-designs` (`designs/fogli-stampati/segni`) e sono copiate in `grafica/stampa/segni/`, lavoro 4 per i fogli da 9 carte, lavoro 5 per quello da 7 e lavoro 12 per i fogli del libretto. I profili di taglio sono in `grafica/stampa/taglio/` (SVG, solo il gruppo CUT): la sessione LASER li copia in `laser-designs` come lavori 4, 5 e 12. Senza laser si taglia a mano: lo spazio di 4 mm tra le carte basta per la taglierina.
 
